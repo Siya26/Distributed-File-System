@@ -1,0 +1,18 @@
+{
+   "alice": {
+     "password": "alicepass",
+     "role": "user",
+     "permissions": ["read", "write"]
+   },
+   "bob": {
+     "password": "bobpass",
+     "role": "admin",
+     "permissions": ["read", "write", "delete"]
+   },
+   "edge1": {
+     "password": "edgepass",
+     "role": "system",
+     "permissions": ["read", "write"]
+   }
+ }
+ 

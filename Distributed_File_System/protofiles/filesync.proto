@@ -1,0 +1,70 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+
+service FileSync {
+    rpc GetFile(FileRequest) returns (FileResponse);
+    rpc PutFile(FileUpdate) returns (Ack);
+    rpc CheckVersion(VersionRequest) returns (VersionResponse);
+    rpc NotifyUpdate(VersionInfo) returns (Ack);
+    rpc DeleteFile(FileRequest) returns (Ack);
+}
+
+service LoadBalancer {
+    rpc RegisterEdgeServer(EdgeRegistration) returns (Ack);
+    rpc Heartbeat(HeartbeatRequest) returns (Ack);
+    rpc GetEdgeServer(google.protobuf.Empty) returns (EdgeServerInfo);
+}
+
+message FileRequest {
+    string file_path = 1;
+}
+
+message FileResponse {
+    bytes content = 1;
+    int32 version = 2;
+    string hash = 3;
+}
+
+message FileUpdate {
+    string file_path = 1;
+    bytes content = 2;
+}
+
+message VersionRequest {
+    string file_path = 1;
+}
+
+message VersionResponse {
+    int32 version = 1;
+    string hash = 2;
+    bool exists = 3;
+}
+
+message VersionInfo {
+    string file_path = 1;
+    int32 version = 2;
+    string hash = 3;
+    bool is_delete = 4;
+    bytes content = 5;
+}
+
+message Ack {
+    bool success = 1;
+    string message = 2;
+}
+
+message EdgeRegistration {
+    string server_id = 1;
+    string address = 2;
+}
+
+message HeartbeatRequest {
+    string server_id = 1;
+}
+
+message EdgeServerInfo {
+    string server_id = 1;
+    string address = 2;
+}
